@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Finance Pro Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="light">
+
+    <div class="bg-circle bg1"></div>
+    <div class="bg-circle bg2"></div>
+    <div class="bg-circle bg3"></div>
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                <i class="ri-wallet-3-fill"></i>
+            </div>
+
+            <div>
+
+                <h2>Finance</h2>
+                <span>PRO</span>
+
+            </div>
+
+        </div>
+
+        <nav>
+
+            <a href="#" class="active">
+
+                <i class="ri-dashboard-fill"></i>
+                <span>Dashboard</span>
+
+            </a>
+
+            <a href="#">
+
+                <i class="ri-bank-card-fill"></i>
+                <span>Carteiras</span>
+
+            </a>
+
+            <a href="#">
+
+                <i class="ri-exchange-funds-fill"></i>
+                <span>Transações</span>
+
+            </a>
+
+            <a href="#">
+
+                <i class="ri-line-chart-fill"></i>
+                <span>Investimentos</span>
+
+            </a>
+
+            <a href="#">
+
+                <i class="ri-pie-chart-2-fill"></i>
+                <span>Relatórios</span>
+
+            </a>
+
+            <a href="#">
+
+                <i class="ri-money-dollar-circle-fill"></i>
+                <span>Orçamento</span>
+
+            </a>
+
+            <a href="#">
+
+                <i class="ri-safe-2-fill"></i>
+                <span>Segurança</span>
+
+            </a>
+
+            <a href="#">
+
+                <i class="ri-settings-5-fill"></i>
+                <span>Configurações</span>
+
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+
+                <h1>
+                    Dashboard Financeiro
+                </h1>
+
+                <p>
+                    Bem-vindo de volta. Aqui está o resumo da sua conta.
+                </p>
+
+                <span id="clock" class="clock">00:00:00</span>
+
+            </div>
+
+            <div class="top-actions">
+
+                <div class="search">
+
+                    <i class="ri-search-line"></i>
+
+                    <input
+                        type="text"
+                        placeholder="Pesquisar...">
+
+                </div>
+
+                <button
+                    id="themeToggle"
+                    class="theme-btn">
+
+                    <i class="ri-moon-fill"></i>
+
+                </button>
+
+                <button class="notify">
+
+                    <i class="ri-notification-3-fill"></i>
+
+                    <span></span>
+
+                </button>
+
+                <div class="profile">
+
+                    <img src="https://i.pravatar.cc/150?img=15">
+
+                    <div>
+
+                        <strong>Lucas Costa</strong>
+
+                        <small>Administrador</small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <section class="cards">
+
+            <div class="card card-main">
+
+                <small>Saldo Líquido</small>
+
+                <h2
+                    class="counter"
+                    data-target="100347.82">
+
+                    R$ 0
+
+                </h2>
+
+                <div class="card-bottom">
+
+                    <span class="green">
+
+                        <i class="ri-arrow-up-line"></i>
+
+                        +12,87%
+
+                    </span>
+
+                    <small>Últimos 30 dias</small>
+
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <div class="icon green-bg">
+
+                    <i class="ri-arrow-up-fill"></i>
+
+                </div>
+
+                <small>Receitas</small>
+
+                <h3
+                    class="counter"
+                    data-target="134820">
+
+                    R$0
+
+                </h3>
+
+                <span class="green">
+                    +18%
+                </span>
+
+            </div>
+
+            <div class="card">
+
+                <div class="icon red-bg">
+
+                    <i class="ri-arrow-down-fill"></i>
+
+                </div>
+
+                <small>Despesas</small>
+
+                <h3
+                    class="counter"
+                    data-target="34472">
+
+                    R$0
+
+                </h3>
+
+                <span class="red">
+                    -4%
+                </span>
+
+            </div>
+
+            <div class="card">
+
+                <div class="icon blue-bg">
+
+                    <i class="ri-bar-chart-fill"></i>
+
+                </div>
+
+                <small>Lucro Mensal</small>
+
+                <h3
+                    class="counter"
+                    data-target="100347">
+
+                    R$0
+
+                </h3>
+
+                <span class="green">
+                    Excelente
+                </span>
+
+            </div>
+
+        </section>
+
+        <section class="grid">
+
+            <div class="left">
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <h3>
+                            Fluxo Financeiro
+                        </h3>
+
+                        <button>
+                            Ver relatório
+                        </button>
+
+                    </div>
+
+                    <canvas id="incomeChart"></canvas>
+
+                </div>
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <h3>
+
+                            Últimas Transações
+
+                        </h3>
+
+                        <button>
+
+                            Ver todas
+
+                        </button>
+
+                    </div>
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Descrição</th>
+                                <th>Categoria</th>
+                                <th>Data</th>
+                                <th>Valor</th>
+                                <th>Status</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+
+                                <td>Pagamento Empresa Alpha</td>
+
+                                <td>Receita</td>
+
+                                <td>04/07/2026</td>
+
+                                <td class="green">
+
+                                    + R$ 15.800
+
+                                </td>
+
+                                <td>
+
+                                    <span class="badge success">
+
+                                        Concluído
+
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>Supermercado</td>
+
+                                <td>Alimentação</td>
+
+                                <td>03/07/2026</td>
+
+                                <td class="red">
+
+                                    - R$ 682
+
+                                </td>
+
+                                <td>
+
+                                    <span class="badge">
+
+                                        Pago
+
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>Netflix</td>
+
+                                <td>Streaming</td>
+
+                                <td>03/07/2026</td>
+
+                                <td class="red">
+
+                                    - R$ 55,90
+
+                                </td>
+
+                                <td>
+
+                                    <span class="badge">
+
+                                        Pago
+
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>Dividendos</td>
+
+                                <td>Investimentos</td>
+
+                                <td>02/07/2026</td>
+
+                                <td class="green">
+
+                                    + R$ 2.475
+
+                                </td>
+
+                                <td>
+
+                                    <span class="badge success">
+
+                                        Recebido
+
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>Aluguel</td>
+
+                                <td>Moradia</td>
+
+                                <td>01/07/2026</td>
+
+                                <td class="red">
+
+                                    - R$ 2.900
+
+                                </td>
+
+                                <td>
+
+                                    <span class="badge">
+
+                                        Pago
+
+                                    </span>
+
+                                </td>
+
+                            </tr>
+                                                        <tr>
+
+                                <td>Energia Elétrica</td>
+
+                                <td>Serviços</td>
+
+                                <td>30/06/2026</td>
+
+                                <td class="red">
+
+                                    - R$ 318
+
+                                </td>
+
+                                <td>
+
+                                    <span class="badge">
+
+                                        Pago
+
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                            <tr>
+
+                                <td>Venda de Ações</td>
+
+                                <td>Investimentos</td>
+
+                                <td>29/06/2026</td>
+
+                                <td class="green">
+
+                                    + R$ 8.430
+
+                                </td>
+
+                                <td>
+
+                                    <span class="badge success">
+
+                                        Concluído
+
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <aside class="right">
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <h3>
+
+                            Distribuição das Despesas
+
+                        </h3>
+
+                    </div>
+
+                    <canvas id="expenseChart"></canvas>
+
+                </div>
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <h3>
+
+                            Metas Financeiras
+
+                        </h3>
+
+                    </div>
+
+                    <div class="goal">
+
+                        <div class="goal-info">
+
+                            <span>Reserva de Emergência</span>
+
+                            <strong>87%</strong>
+
+                        </div>
+
+                        <div class="progress">
+
+                            <div class="progress-bar" style="width:87%"></div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="goal">
+
+                        <div class="goal-info">
+
+                            <span>Comprar Apartamento</span>
+
+                            <strong>63%</strong>
+
+                        </div>
+
+                        <div class="progress">
+
+                            <div class="progress-bar" style="width:63%"></div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="goal">
+
+                        <div class="goal-info">
+
+                            <span>Viagem Internacional</span>
+
+                            <strong>41%</strong>
+
+                        </div>
+
+                        <div class="progress">
+
+                            <div class="progress-bar" style="width:41%"></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <h3>
+
+                            Resumo Geral
+
+                        </h3>
+
+                    </div>
+
+                    <div class="stats-list">
+
+                        <div class="stat-item">
+
+                            <div>
+
+                                <small>Patrimônio</small>
+
+                                <h4>R$ 1.245.830</h4>
+
+                            </div>
+
+                            <i class="ri-wallet-fill"></i>
+
+                        </div>
+
+                        <div class="stat-item">
+
+                            <div>
+
+                                <small>Investido</small>
+
+                                <h4>R$ 785.000</h4>
+
+                            </div>
+
+                            <i class="ri-line-chart-fill"></i>
+
+                        </div>
+
+                        <div class="stat-item">
+
+                            <div>
+
+                                <small>Contas Bancárias</small>
+
+                                <h4>06</h4>
+
+                            </div>
+
+                            <i class="ri-bank-fill"></i>
+
+                        </div>
+
+                        <div class="stat-item">
+
+                            <div>
+
+                                <small>Cartões</small>
+
+                                <h4>04</h4>
+
+                            </div>
+
+                            <i class="ri-bank-card-fill"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
